@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caldera Crown GP — Ember Archipelago Kart Cup</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: #141433 radial-gradient(1200px 600px at 50% 30%, #2e2a5e, #141433);
+    font-family: Verdana, Geneva, sans-serif; color: #f4f6ff;
+  }
+  main {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 12px; padding: 16px;
+    box-sizing: border-box;
+  }
+  h1 {
+    margin: 0; font-size: clamp(20px, 3.4vw, 34px); letter-spacing: 1px;
+    color: #ffd94d; text-shadow: 0 3px 0 #5c1408, 0 6px 18px rgba(0,0,0,0.6);
+    text-align: center;
+  }
+  .tagline { margin: 0; font-size: 14px; color: #a8dcff; text-align: center; }
+  canvas#game {
+    width: min(1280px, 98vw); aspect-ratio: 1280 / 480; height: auto;
+    border-radius: 14px; border: 3px solid rgba(255,217,77,0.65);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    background: #2e6fd8; touch-action: none;
+  }
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center;
+    font-size: 13px; color: #d8e6ff; max-width: 1100px; text-align: center;
+  }
+  .controls b { color: #ffd94d; }
+  footer { font-size: 12px; color: #8a93b5; text-align: center; }
+  /* staged screenshot mode: the canvas alone fills the 1280x480 frame */
+  body.shot main { padding: 0; gap: 0; min-height: 0; }
+  body.shot h1, body.shot .tagline, body.shot .controls, body.shot footer { display: none; }
+  body.shot canvas#game {
+    width: 1280px; height: 480px; border: none; border-radius: 0; box-shadow: none;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>CALDERA CROWN GRAND PRIX</h1>
+  <p class="tagline">4 volcanic-island tracks · 12 named racers · 8 items · Crown Draft, drift-charge and slipstream</p>
+  <canvas id="game" width="1280" height="480"></canvas>
+  <div class="controls">
+    <span><b>Arrows / WASD</b> drive</span>
+    <span><b>Space / Shift</b> drift (charge blue, gold, violet)</span>
+    <span><b>E / Enter</b> use item</span>
+    <span><b>C</b> drop the Ember Crown</span>
+    <span><b>P</b> pause</span>
+    <span><b>Mouse / touch</b> menus and on-screen pedals</span>
+  </div>
+  <footer>An original island kart cup: lava vents, monsoon squalls, mirage gates and ash fall.
+  Sound starts on your first click or key press.</footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
